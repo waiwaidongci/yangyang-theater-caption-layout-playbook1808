@@ -285,3 +285,43 @@ Content-Type: application/json
     "firmware": 26
   }
 }
+
+###
+
+# 7. Readiness recheck by venue and firmware window. Expected HTTP 200
+POST {{base}}/v1/actions/run-caption-readiness-review
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "batch": "firmware-20-45-rollout",
+  "actor": "lead-reader",
+  "channel": "audience-help",
+  "venue": "dawn-studio",
+  "control": "remote",
+  "stage": "changing-language",
+  "locale": "zh-cn",
+  "languages": [
+    "en"
+  ],
+  "window": [
+    20,
+    45
+  ],
+  "screens": [
+    "seat-lcd7",
+    "seat-lcd8"
+  ],
+  "words": "字幕 语言"
+}
+
+###
+
+# 8. Read back the retained batch report. Expected HTTP 200
+POST {{base}}/v1/actions/read-caption-readiness-review
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "batch": "firmware-20-45-rollout"
+}
